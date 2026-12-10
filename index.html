@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b0b0c">
+<title>PH Pods</title>
+<meta name="claude:search" content="Catálogo de pods descartáveis da PH Pods em uma página escura para celular. Cada modelo aparece em um cartão com marca, preço, estoque e sabores, com busca e filtro por marca. Termina com um botão para chamar a loja no WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: loja direta, noturna, sem enfeite
+   IDEA: vitrine iluminada de balcão à noite
+   PICTURE: cada pod desenhado como objeto com luz na cor da marca
+   COLOUR and TYPE: quase preto, branco, roxo da logo como destaque; Archivo + Inter
+   LAYOUT: uma coluna de cartões, filtros fixos no topo */
+:root{color-scheme:dark;--bg:#0b0b0c;--card:#151517;--line:#26262a;--ink:#f4f4f5;--mute:#9a9aa3;--ok:#3ddc84;--no:#ff5a5f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Archivo,Inter,sans-serif;margin:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{margin:0;padding:0;background:#08060c}
+.banner{display:block;width:100%;max-width:1240px;margin:0 auto;aspect-ratio:2172/724;object-fit:cover}
+header h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+<header>
+  <img class="banner" src="banner.jpg" alt="PH Pods">
+  <h1>PH Pods</h1>
+</header>
+
+<style>
+.bar{position:sticky;top:0;z-index:5;background:#0b0b0ce6;backdrop-filter:blur(10px);padding:10px 14px 12px;border-bottom:1px solid var(--line)}
+.wrap{max-width:640px;margin:0 auto}
+.search{width:100%;height:46px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:16px Inter,sans-serif;padding:0 14px}
+.search:focus,.chip:focus-visible,.wa:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.only{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:14px;color:var(--mute);min-height:32px}.only input{width:18px;height:18px;accent-color:#8b3dff}
+.chips{display:flex;gap:8px;overflow-x:auto;margin-top:10px;padding-bottom:2px;scrollbar-width:none}
+.chip{flex:none;height:36px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--mute);font:500 14px Inter,sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:#8b3dff;color:#fff;border-color:#8b3dff}
+</style>
+<div class="bar"><div class="wrap">
+  <input id="q" class="search" type="search" placeholder="Buscar modelo ou sabor" aria-label="Buscar modelo ou sabor">
+  <div class="chips" id="chips"></div>
+  <label class="only"><input type="checkbox" id="only" checked> Só sabores disponíveis</label>
+</div></div>
+
+<style>
+main{padding:16px 14px 8px}
+.list{display:grid;gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.top{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;padding:14px}
+.ph{aspect-ratio:1;width:100%;max-width:420px;margin:0 auto;border-radius:12px;background:radial-gradient(circle at 50% 30%,var(--c) 0,transparent 70%),#0f0f11;display:grid;place-items:center;overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.pod{width:34px;height:92px;border-radius:14px 14px 10px 10px;background:linear-gradient(90deg,#ffffff55,var(--c) 30%,var(--c) 70%,#00000066);position:relative;box-shadow:0 10px 18px #0009}
+.pod::before{content:"";position:absolute;left:9px;right:9px;top:-10px;height:14px;border-radius:6px 6px 2px 2px;background:#222}
+.brand{color:var(--mute);font-size:13px}
+.card h2{font-size:20px;line-height:1.15;margin:2px 0 8px;text-wrap:balance}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.price{font:700 22px Archivo,sans-serif;white-space:nowrap}
+.st{font-size:13px;font-weight:600;white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
+.st::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.st.ok{color:var(--ok)}.st.no{color:var(--no)}
+.fl{border-top:1px solid var(--line);padding:12px 14px 14px}
+.fl small{display:block;color:var(--mute);font-size:13px;margin-bottom:8px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:13px;padding:5px 10px;border-radius:99px;background:#1f1f23;border:1px solid var(--line)}
+.tag{font-family:Inter,sans-serif;color:var(--ink);cursor:pointer;min-height:32px}
+button.tag:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.tag b{font-weight:600;color:#b78bff;margin-left:6px;display:none}.tag[aria-expanded=true]{border-color:#8b3dff}.tag[aria-expanded=true] b{display:inline}.tag.zero{opacity:.45;text-decoration:line-through}.tag.zero[aria-expanded=true]{text-decoration:none}
+.puffs{color:var(--mute);font-size:13px;margin-top:-4px;margin-bottom:8px}
+.tag.hit{background:#8b3dff;color:#fff;border-color:#8b3dff}
+.empty{text-align:center;color:var(--mute);padding:40px 0}
+.card.out{opacity:.6}
+</style>
+<main><div class="wrap">
+  <div class="list" id="list"></div>
+  <p class="empty" id="empty" hidden>Nada encontrado com essa busca.</p>
+</div></main>
+
+<style>
+footer{padding:28px 18px 48px;text-align:center}
+footer p{color:var(--mute);margin:0 0 14px}
+.wa{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:52px;padding:0 26px;border-radius:99px;background:#25d366;color:#06240f;font:700 16px Inter,sans-serif;text-decoration:none}
+.wa svg{width:22px;height:22px}
+.grp{display:block;margin:14px auto 0;color:#b78bff;font-weight:600;text-decoration:none;padding:10px}
+</style>
+<footer>
+  <p>Ficou com dúvida? A loja te atende na conversa do WhatsApp.</p>
+  <a class="wa" id="wa" href="https://wa.me/"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.6-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.7 11.7 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.2Z"/></svg>Chamar no WhatsApp</a>
+  <a class="grp" id="grp" href="#">Entrar no grupo de novidades</a>
+</footer>
+
+<script>
+{
+// Coloque o número com DDI e DDD, só dígitos (ex.: 5519999999999)
+const WA_LINK = 'https://wa.me/message/GJLTD22WRMSAF1';
+const GRUPO = 'https://chat.whatsapp.com/IrcucNM98cxF6J54eU6Wgf';
+
+const C={Ignite:'#ff4d4d',Elfbar:'#4da3ff',Oxybar:'#ffb020','Crown Royale':'#d4af37','Dinner Lady':'#c77dff',Waka:'#2ee6c5',Nikbar:'#ff7ad9'};
+// Dados do estoque: [emoji, sabor, quantidade]. img: caminho da foto quando tiver
+const IMGS=["ignite-v500", "ignite-v400-mix-slim", "ignite-v400-mix", "ignite-v400-slim-ice", "ignite-v300-ultra-slim", "ignite-v155-slim", "ignite-v55-slim", "elfbar-ice-king-40k", "elfbar-ice-king-40k-summer", "elfbar-duke-35k", "elfbar-te-30k", "oxybar-50k", "crown-royale-40k", "dinner-lady-40k", "dinner-lady-20k", "waka-25k", "nikbar-10k"];
+const P=[{"b": "Ignite", "n": "IGNITE V500", "puffs": "50.000", "p": 155.0, "f": [["🍌🍒", "Banana Cherry", 5], ["🫐❄️", "Blueberry Ice", 4], ["🌿❄️", "Cool Menthol", 5], ["🍇❄️", "Grape Ice", 2], ["🍏", "Green Apple", 1], ["🍏🍑🥝", "Green Apple Peach Kiwi", 4], ["🌿❄️", "Icy Mint", 2], ["🥝🫐", "Kiwi Acai", 4], ["🥭🍈", "Mango Passionfruit", 8], ["🍑🍇", "Peach Grape", 10], ["🍍❄️", "Pineapple Ice", 0], ["🍍🥭", "Pineapple Mango", 3], ["🍓🍏🍉", "Strawberry Apple Watermelon", 5], ["🍓🍌", "Strawberry Banana", 5], ["🍓❄️", "Strawberry Ice", 5], ["🍓🥝", "Strawberry Kiwi", 5], ["🍓🍉", "Strawberry Watermelon", 4], ["🍉❄️", "Watermelon Ice", 3], ["🍉🥝", "Watermelon Kiwi", 4], ["🍉🍓🍍", "Watermelon Mix", 4]]}, {"b": "Ignite", "n": "IGNITE V400 MIX SLIM", "puffs": "40.000", "p": 140.0, "f": [["🍌🍒", "Banana Cherry/Grape Ice", 2], ["🫐🍓", "Blueberry/Strawberry", 2], ["🍒🍇", "Cherry/Grape Ice", 3], ["🍇🍓", "Grape Ice/Strawberry", 1], ["🌿❄️", "Icy Mint/Menthol", 2], ["🌿🍑", "Icy Mint/Peach Grape", 2], ["🥝🍓", "Kiwi Passion Guava Ice/Strawberry Ice", 2], ["🥭🥝", "Mango Ice/Passion Fruit Guava", 1], ["🌿🍈", "Menthol/Mighty Melon", 2], ["🍍🥝", "Pineapple Ice/Passion Fruit Sour Kiwi", 2], ["🍍🥥", "Pineapple/Coconut", 2], ["🫐🍉", "Raspberry Ice/Watermelon Ice", 3], ["🍓🍉", "Strawberry Grape Ice/Kiwi Watermelon Ice", 4], ["🍓🥝", "Strawberry Kiwi Ice/Grape Kiwi Ice", 2], ["🍉🍇", "Watermelon Ice/Grape Ice", 2], ["🫐🍇", "Triple Berry Ice/Grape Ice", 2]]}, {"b": "Ignite", "n": "IGNITE V400 MIX", "puffs": "40.000", "p": 140.0, "f": [["🍏❄️", "Apple ice / 🍓🍉 Strawberry watermelon", 0], ["🍌❄️", "Banana ice / 🍓❄️ Strawberry ice", 0], ["🫐❄️", "Blueberry ice / 🫐🍇 Raspberry blackberry", 0], ["🍇❄️", "Grape ice / 🍉❄️ watermelon ice", 0], ["🍇❄️", "Grape ice / 🍓 Strawberry", 0], ["🍇🍬", "Grape pop / 🍑❄️ Peach ice", 0], ["🌿❄️", "Icy mint / 🍑🍇 Peach grape", 0], ["🥭❄️", "Mango ice / 🥭🍈 Passion fruit guava", 5], ["🍈", "Mighty melon / 🌿 Menthol", 0], ["🍊❄️", "Orange ice / 🍓❄️ Strawberry ice", 0], ["🥝🍍", "Passion fruit sour kiwi / 🍍❄️ Pineapple ice", 0], ["🍑🍉❄️", "Peach watermelon ice / 🥭❄️ Mango ice", 8], ["🍍🥭❄️", "Pineapple mango ice / 🍓❄️ Strawberry ice", 0], ["🍓🥭❄️", "Strawberry mango ice / 🍌❄️ Banana ice", 0], ["🍓🍉❄️", "Strawberry watermelon ice / 🍇🌿 Aloe grape", 0], ["🍉❄️", "Watermelon ice / 🍒 Cherry ice", 0], ["🍉🍇❄️", "Watermelon grape ice / 🫐❄️ Açaí ice", 0]]}, {"b": "Ignite", "n": "IGNITE V400 SLIM ICE", "puffs": "40.000", "p": 140.0, "f": [["🍓", "Strawberry", 5], ["🍓🍌", "Strawberry Banana", 5], ["🍌🍒", "Banana Cherry", 0], ["🍭", "Tutti Fruit Mix", 2], ["🫐🍋", "Blue Raz Lemon", 0], ["🍇🍑", "Grape Peach", 0], ["🥝", "Passion Fruit Sour Kiwi", 6], ["❄️", "Menthol", 6], ["🍇", "Grape", 5], ["🌿", "Mint", 5], ["🥝🍓", "Strawberry kiwi", 5], ["🍉", "Watermelon", 5], ["🍓🍉", "Strawberry watermelon", 1], ["🍓🍎🍉", "Strawberry apple watermelon", 3], ["🍇", "Grape mix", 0]]}, {"b": "Ignite", "n": "IGNITE V300 ULTRA SLIM", "puffs": "30.000", "p": 135.0, "f": [["🍇🌿", "Aloe grape ice", 5], ["🍌❄️", "Banana ice", 4], ["🍌🥥", "Banana coconut water", 6], ["🫐🍓🥥", "Blueberry strawberry coconut", 5], ["🫐❄️", "Blueberry ice", 5], ["🌵🍋", "Cactus lime soda", 5], ["🐉🍉", "Dragon fruit watermelon", 7], ["🍇❄️", "Grape ice", 7], ["🍏", "Green apple", 2], ["🌿❄️", "Icy mint", 10], ["🍈🌿", "Minty melon", 2], ["🍍❄️", "Pineapple ice", 5], ["🍍🥝🐉", "Pineapple kiwi dragon fruit", 4], ["🍇🍋", "Sweet and sour pomegranate", 5], ["🍓🍌", "Strawberry banana", 5], ["🍓❄️", "Strawberry ice", 4], ["🍓🥝", "Strawberry kiwi", 5], ["🍉❄️", "Watermelon Ice", 5], ["🍉", "Watermelon mix", 5], ["🍑🥭", "Peach mango", 5], ["🌿", "Menthol", 4], ["🍍🥭", "Pineapple mango", 5]]}, {"b": "Ignite", "n": "IGNITE V155 SLIM", "puffs": "15.500", "p": 115.0, "f": [["🍉", "Watermelon mix", 1], ["🥝🍈", "Kiwi passion fruit guava", 4], ["🍓🥝", "Strawberry kiwi", 1], ["🫐❄️", "Blueberry ice", 1], ["🍌❄️", "Banana ice", 4], ["🌿", "Menthol", 0], ["🍏", "Green apple", 2], ["🍇❄️", "Grape ice", 0], ["🍉🐉", "Watermelon dragon fruit", 4], ["🍓🍉", "Strawberry watermelon ice", 4], ["🍓❄️", "Strawberry ice", 1], ["🍉❄️", "Watermelon ice", 4], ["🍓🍌", "Strawberry banana", 5], ["🌴", "Tropical açaí", 4], ["🌿❄️", "Icy mint", 0], ["🍍❄️", "Pineapple ice", 0]]}, {"b": "Ignite", "n": "IGNITE V55 SLIM", "puffs": "5.500", "p": 90.0, "f": [["🍓🍌", "Strawberry Banana", 2], ["🍈", "Melon Mix", 2], ["🍈", "Minty Melon", 4], ["🥝🍓", "Strawberry Kiwi", 2], ["🍇🧊", "Grape Ice", 2], ["🍇", "Aloe Grape", 2], ["🌿", "Miami Mint", 2], ["🍓🍉", "Strawberry Watermelon", 0], ["🍉🧊", "Watermelon Ice", 2], ["❄️", "Menthol", 2], ["🌿🧊", "Icy Mint", 2], ["🍓🧊", "Strawberry Ice", 1], ["🫐🧊", "Blueberry Ice", 2], ["🍇🍏🫐", "Grape Apple Acai", 1], ["🍦", "Vanilla Cream", 2]]}, {"b": "Elfbar", "n": "ELFBAR ICE KING 40K", "puffs": "40.000", "p": 135.0, "f": [["🌴", "Baja splash", 2], ["🐉🍓🍌", "Dragon strawnana", 3], ["🍏❄️", "Green apple ice", 2], ["🍏🧊", "Sour apple ice", 1], ["🍇❄️", "Grape ice", 0], ["🍉❄️", "Watermelon ice", 0], ["🍑", "Peach+", 2], ["🍬", "Sour lush gummy", 0], ["🍓🐉", "Sour Strawberry dragon fruit", 0], ["🍓❄️", "Strawberry ice", 3], ["🍓🍉", "Strawberry watermelon", 3], ["🫐❄️", "Blue razz ice", 2], ["🍎🍏", "Double apple ice", 1], ["🐯🍓", "Tiger’s blood", 2], ["🍒💥", "Cherry fuse", 2], ["🌿", "Miami mint", 2], ["🥭✨", "Mango magic", 0], ["🍒🍓", "Cherry strazz", 2], ["☀️", "Summer splash", 1], ["🍒", "Scary berry", 1], ["🍒🍍", "Cranberry pineapple juice", 2], ["🫐❄️", "Blueberry ice", 2], ["🍑🥭🍉", "Peach mango watermelon", 4], ["🍬🍓", "Bubbaloo tutti frutti", 2]]}, {"b": "Elfbar", "n": "ELFBAR ICE KING 40K SUMMER", "puffs": "40.000", "p": 135.0, "f": [["🌿", "Black mint", 0], ["🍏🍧", "Green apple slush", 1], ["🌴🍧", "Hawaiian slush", 0], ["🌈", "Neon twist", 1], ["🍈", "Passion flash", 0], ["🍑🫐", "Peach blue slush", 1], ["🍓✨", "Strawberry spark", 0], ["🫐🍓", "Triple berry", 1], ["🫐🍧", "Wild berry slush", 2], ["🥤🍧", "Cola slush", 0]]}, {"b": "Elfbar", "n": "ELFBAR DUKE 35K", "puffs": "35.000", "p": 125.0, "f": [["🍓🥥", "Coconut strawberry ice", 0], ["🍉🍋", "Watermelon lemon ice", 0], ["🍓🥝", "Strawberry kiwi ice", 0], ["🫐", "Blue razz ice", 0], ["🍇", "Fanta grape", 0], ["🍉", "Watermelon ice", 0], ["🌿❄️", "Icy mint", 0], ["🍑🥭", "Peach mango watermelon", 0], ["❄️", "Menthol", 0], ["🫐", "Blueberry ice", 0], ["🍓🍍🥭🍊", "Bubbaloo tutti fruit", 0], ["🥝🥭🍈", "Kiwi passion fruit guava", 0], ["🍍🧊", "Pineapple ice", 0]]}, {"b": "Elfbar", "n": "ELFBAR TE 30K", "puffs": "30.000", "p": 125.0, "f": [["☕❄️", "Americano ice", 0], ["🫐🍌❄️", "Açaí banana ice", 2], ["🫐🍓", "Blueberry sour raspberry", 0], ["🫐❄️", "Blueberry ice", 1], ["🍇🍬", "Bubbalo grape", 1], ["🍬🍇", "Bubbaloo tutti frutti", 0], ["🍌🥥❄️", "Banana coconut ice", 0], ["🐉🍓🍌", "Dragon strawnana", 1], ["💜", "Elf love", 0], ["🍏", "Green apple ice", 1], ["🥝🍈🍍", "Guava passion kiwi", 1], ["🌿", "Menthol", 2], ["🌿", "Miami mint", 0], ["🍍🥭", "Pineapple mango", 1], ["🍬", "Sour lush gami", 0], ["🌿", "Spearmint", 0], ["🍓❄️", "Strawberry ice", 0], ["🍓🍉", "Strawberry watermelon ice", 0], ["🍓🍑🍉", "Strawmelon peach", 2], ["🍉❄️", "Watermelon ice", 2], ["🌿❄️", "Winter mint", 0], ["🍍❄️", "Pineapple ice", 0], ["🍑🥭🍉", "Peach mango watermelon", 0], ["🍇🍏🍋❄️", "Grape Green Lemon Ice", 0], ["🍉🍋❄️", "Watermelon Lemon Ice", 0], ["🥥🍓", "Coconut Strawberry", 0], ["🍏🍋", "Green Apple Lemon", 0]]}, {"b": "Oxybar", "n": "OXYBAR 50K", "puffs": "50.000", "p": 150.0, "f": [["🌿❄️", "Icy mint", 0], ["🍓🥝", "Strawberry kiwi", 1], ["🍉❄️", "Watermelon ice", 1], ["🍍❄️", "Pineapple ice", 1], ["🥝🍋", "Passionfruit sour kiwi", 1], ["🍇❄️", "Grape ice", 0], ["🍓🍇", "Strawberry grape", 0], ["🍍🥝🐉", "Pineapple kiwi dragon fruit", 0], ["🍓❄️", "Strawberry ice", 0], ["🍃", "Menthol", 1]]}, {"b": "Crown Royale", "n": "CROWN ROYALE 40K", "puffs": "40.000", "p": 130.0, "f": [["🍏", "Royal Double Apple", 3], ["❄️🌿", "Royal Ice Mint", 0], ["🍋🌿", "Royal Lemon Mint", 3], ["🥭❄️", "Royal Mango Ice", 4], ["🍑", "Royal Peach", 1], ["🫐", "Royal Blue Razz", 0], ["🍓🍌", "Royal Strawberry Banana", 1], ["❤️", "Royal Love 66", 3], ["🍉🍬❄️", "Royal Lush Ice", 1], ["🍇❄️", "Royal Grape Ice", 4]]}, {"b": "Dinner Lady", "n": "DINNER LADY 40K", "puffs": "40.000", "p": 135.0, "f": [["🥭❄️", "Mango Ice", 0], ["🍏🍑❄️", "Apple Peach Ice", 0], ["🥭🍈❄️", "Passion Fruit Ice", 0], ["🌿❄️", "Icy Mint", 1], ["🌬️", "Menthol", 0], ["🍑🥭🍉", "Peach Mango Watermelon", 1], ["🫐🌿", "Blue Mint", 0], ["🍉❄️", "Watermelon Ice", 0], ["🍌❄️", "Banana Ice", 1], ["🥝🥭", "Kiwi Passion Fruit", 1], ["🍈❄️", "Icy Melon", 0], ["🥤❄️", "Cola Ice", 1], ["🍊🌿❄️", "Orange Mint Ice", 0], ["🍍❄️", "Pineapple Ice", 1], ["🍇❄️", "Grape Ice", 1], ["🍓🧊", "Sour Strawberry Ice", 0], ["🍓❄️", "Strawberry Ice", 1], ["🧃❄️", "Juicy peach Ice", 1], ["🍒❄️", "Cherry Ice", 1], ["🍋🥭", "Sour mango pineapple Ice", 1]]}, {"b": "Dinner Lady", "n": "DINNER LADY 20K", "puffs": "20.000", "p": 115.0, "f": [["🍒❄️", "Cherry Ice", 1], ["🌿❄️", "Icy Mint", 1], ["🫐🌿", "Blue Mint", 2], ["🍏🍑❄️", "Apple Peach Ice", 1], ["🍌❄️", "Banana Ice", 1], ["🍇❄️", "Grape Ice", 2], ["🍈❄️", "Icy Melon", 1], ["🧃❄️", "Juicy peach Ice", 2], ["🥭❄️", "Mango Ice", 1], ["🥤❄️", "Cola Ice", 1], ["🍑🥭🍉", "Peach Mango Watermelon", 1], ["🥭🍍❄️", "Sour Mango Pineapple Ice", 1], ["🍊🌿❄️", "Orange Mint Ice", 2], ["🥝🥭", "Kiwi Passion Fruit", 2], ["🍓🧊", "Sour Strawberry Ice", 1]]}, {"b": "Waka", "n": "WAKA 25K", "puffs": "25.000", "p": 115.0, "f": [["🍌🍉", "Buballo Grape", 0], ["🫐❄️", "Blue Razz Ice", 2], ["🍒💣", "Cherry Bomb", 0], ["🍇❄️", "Grape Ice", 1], ["🥭", "Passion Fruit Mango", 0], ["🍓🍌", "Strawberry Banana", 1], ["🍓🍇", "Strawberry Grape", 2], ["🍓🥝", "Strawberry Kiwi", 2], ["🍉❄️", "Watermelon Ice", 2], ["🍉🥝", "Watermelon Kiwi", 2]]}, {"b": "Nikbar", "n": "NIKBAR 10K", "puffs": "10.000", "p": 80.0, "f": [["🍓🍌", "Strawberry banana", 3], ["🍓🍏🍉", "Strawberry apple watermelon", 3], ["🍓❄️", "Strawberry ice", 4], ["🍏", "Green apple", 3], ["🍉❄️", "Watermelon ice", 3], ["🍑", "Juicy peach", 3], ["🥝🍋", "Passion sour kiwi", 3], ["🌿❄️", "Icy mint", 4], ["🍉🍬", "Watermelon bubble gum", 3], ["🍓🥝", "Strawberry kiwi", 2], ["🍒🍉❄️", "Cherry watermelon ice", 1], ["🫐🍓", "Blueberry raspberry", 2], ["🍇🍓❄️", "Grape strawberry ice", 3], ["🌸🍇", "Sakura grape", 4], ["🌿", "Fresh mint", 2], ["🍇🍏❄️", "Grape apple ice", 0], ["🌿", "Menthol", 3], ["🍇❄️", "Grape ice", 7], ["🍇🌿", "Aloe grape", 3], ["🍍❄️", "Pineapple ice", 3], ["🍌❄️", "Banana ice", 2], ["🧊", "Stone freeze", 3], ["🫐❄️", "Blueberry ice", 3], ["🍉🍋", "Watermelon sour", 2]]}].map((x,i)=>({...x,img:'produtos/'+IMGS[i]+'.jpg',tot:x.f.reduce((a,f)=>a+f[2],0)}));
+
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=t=>t.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+const brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const list=document.getElementById('list'),q=document.getElementById('q'),chips=document.getElementById('chips'),empty=document.getElementById('empty');
+let brand='Todas';
+try{brand=localStorage.getItem('ph-brand')||'Todas'}catch(e){}
+
+const brands=['Todas',...new Set(P.map(x=>x.b))];
+if(!brands.includes(brand))brand='Todas';
+const drawChips=()=>{chips.innerHTML=brands.map(b=>`<button class="chip" aria-pressed="${b===brand}" data-b="${esc(b)}">${esc(b)}</button>`).join('')};
+
+const only=document.getElementById('only');
+const render=()=>{
+  const k=norm(q.value.trim()),oa=only.checked;
+  const rows=P.filter(x=>(brand==='Todas'||x.b===brand)&&(!k||norm(x.n).includes(k)||x.f.some(f=>norm(f[1]).includes(k))));
+  empty.hidden=rows.length>0;
+  list.innerHTML=rows.map(x=>{
+    const pic=x.img?`<img src="${esc(x.img)}" alt="${esc(x.n)}" loading="lazy">`:`<div class="pod"></div>`;
+    const av=x.f.filter(f=>f[2]>0);
+    const fs=(oa?av:[...av,...x.f.filter(f=>f[2]===0)]);
+    const tags=x.tot?fs.map(f=>`<button type="button" class="tag${f[2]?'':' zero'}${k&&norm(f[1]).includes(k)?' hit':''}" aria-expanded="false">${esc(f[0])} ${esc(f[1])}<b>${f[2]?f[2]+' un.':'esgotado'}</b></button>`).join(''):'<span class="tag">Sem estoque no momento</span>';
+    return `<article class="card${x.tot?'':' out'}">
+      <div class="top"><div class="ph" style="--c:${C[x.b]||'#888'}">${pic}</div>
+      <div><div class="brand">${esc(x.b)}</div><h2>${esc(x.n)}</h2><div class="puffs">${esc(x.puffs)} puffs</div>
+      <div class="row"><span class="price">${brl(x.p)}</span><span class="st ${x.tot?'ok">Tem':'no">Sem estoque'}</span></div></div></div>
+      <div class="fl"><small>${av.length} sabor${av.length===1?'':'es'} disponíve${av.length===1?'l':'is'}</small><div class="tags">${tags}</div></div>
+    </article>`}).join('');
+};
+only.addEventListener('change',render);
+list.addEventListener('click',e=>{const t=e.target.closest('button.tag');if(!t)return;t.setAttribute('aria-expanded',t.getAttribute('aria-expanded')==='true'?'false':'true')});
+
+chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;brand=b.dataset.b;try{localStorage.setItem('ph-brand',brand)}catch(e){}drawChips();render()});
+q.addEventListener('input',render);
+
+document.getElementById('wa').href=WA_LINK;document.getElementById('grp').href=GRUPO;
+
+drawChips();render();
+}
+</script>
+</body>
+</html>
